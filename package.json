@@ -1,0 +1,64 @@
+{
+  "name": "dsh-effort-slider",
+  "version": "0.2.20",
+  "private": true,
+  "description": "DSH 推理强度滑杆：模型原生档位、Max/Ultra 分档、按provider注入行为提示词及Fast开关；不增加额度或模型真实能力。",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "reasoning-effort",
+    "codex",
+    "composer",
+    "system-prompt"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/",
+    "vendor/",
+    "scripts/",
+    "tools/",
+    "docs/",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "LICENSES/",
+    "README.md",
+    "HANDOFF.md",
+    "CHANGELOG.md",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node --check index.js && node --check client.js && node --check tools/inspect-session.mjs && node --test \"test/*.test.mjs\""
+  }
+}
